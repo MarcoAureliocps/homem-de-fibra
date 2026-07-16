@@ -1,0 +1,3 @@
+import { ProductCard } from "@/components/catalog/product-card";
+import type { ProductCardData } from "@/types/catalog";
+export function ProductGrid({ products }: { products: ProductCardData[] }) { if (!products.length) return <div className="rounded-xl border border-dashed border-[var(--line)] bg-white p-12 text-center"><h3 className="font-display text-2xl font-black uppercase">Nenhum produto encontrado</h3><p className="mt-2 text-sm text-[var(--muted)]">Tente outra busca ou explore uma categoria diferente.</p></div>; return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{products.map((product) => <ProductCard key={product.productId} product={product} />)}</div>; }
